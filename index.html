@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Food Calories Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Personal Food Tracker</p>
+        <h1>Calories Tracker</h1>
+        <p class="sub">Track Thai normal portions, daily summary, weekly overview and trend.</p>
+      </div>
+      <div class="today-card">
+        <span id="todayLabel"></span>
+        <strong id="todayTotal">0</strong>
+        <small>kcal today</small>
+      </div>
+    </header>
+
+    <section class="card">
+      <h2>Add Food</h2>
+      <form id="foodForm">
+        <label>
+          Date
+          <input type="date" id="date" required />
+        </label>
+        <label>
+          Meal
+          <select id="meal" required>
+            <option value="Breakfast">Breakfast</option>
+            <option value="Lunch">Lunch</option>
+            <option value="Dinner">Dinner</option>
+            <option value="Snack">Snack</option>
+          </select>
+        </label>
+        <label>
+          Menu name
+          <input type="text" id="menu" list="menuList" placeholder="เช่น ข้าวกะเพราไก่ไข่ดาว" required />
+          <datalist id="menuList"></datalist>
+        </label>
+        <label>
+          Portion
+          <select id="portion">
+            <option value="Normal">Normal</option>
+            <option value="Small">Small</option>
+            <option value="Large">Large</option>
+          </select>
+        </label>
+        <label>
+          Calories
+          <input type="number" id="calories" placeholder="Auto or enter once" required />
+        </label>
+        <button type="submit">Save Food</button>
+      </form>
+      <p class="hint">If the menu is new, enter calories once. The app will remember it next time.</p>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h2>Today Summary</h2>
+        <div id="mealSummary" class="summary-list"></div>
+      </div>
+      <div class="card">
+        <h2>This Week</h2>
+        <div class="metric-row"><span>Average / day</span><strong id="weekAvg">0 kcal</strong></div>
+        <div class="metric-row"><span>Highest day</span><strong id="weekHigh">0 kcal</strong></div>
+        <div class="metric-row"><span>Lowest day</span><strong id="weekLow">0 kcal</strong></div>
+        <div class="metric-row"><span>Over target days</span><strong id="overDays">0</strong></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-title">
+        <h2>7-Day Trend</h2>
+        <label class="target-label">Target kcal/day <input type="number" id="target" value="1800" /></label>
+      </div>
+      <canvas id="trendChart" width="700" height="280"></canvas>
+    </section>
+
+    <section class="card">
+      <div class="section-title">
+        <h2>Food Log</h2>
+        <button id="clearAll" class="secondary" type="button">Clear All</button>
+      </div>
+      <div id="logList" class="log-list"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
